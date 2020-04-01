@@ -10,6 +10,7 @@ import hdf5_to_dict as io
 dr = io.load_hdr("dump_0000000.h5")  # loads dump header
 geom = io.load_geom(hdr) # loads geometry/grid info
 dump = io.load_dump('dump_file_name.h5',geom=geom)
+```
 
 ## Units
 
