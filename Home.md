@@ -1,5 +1,16 @@
 Welcome to the nubhlight wiki!
 
+# Installing dependencies for nubhlight on an Debian-based system
+
+Tested on Ubuntu 18
+
+```bash
+sudo apt install g++ build-essential # compilers
+sudo apt install gsl-bin libgsl-dev # gnu scientific library
+sudo apt install libopenmpi-dev # MPI
+sudo apt install libhdf5-openmpi-dev # parallel HDF5
+```
+
 # Getting started with analysis
 
 Open up Python in your output directory and do the following:
