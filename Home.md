@@ -93,7 +93,7 @@ dtau_tot        : -- // -- for both absorption and scattering
 Nem_phys        : # of nu emitted 
 Nabs_phys       : # of nu absorbed?
 PRESS           : pressure [erg/cm3 = dyne/cm2]
-TEMP            : temperature [MeV]
+TEMP            : temperature log10([MeV])
 ENT             : entropy [k_B/baryon]
 Theta           : dimensionless temperature / electron temperature (kb T / m_e c^2)
 THETA           : ?
