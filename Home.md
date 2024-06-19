@@ -135,7 +135,7 @@ bcov_cart
 # Coordinate system
 
 nubhlight uses a complex coordinate system, called harm coordinates in the code. These are $X_1$, $X_2$ and $X_3$. They are defined by the transformation to spherical coordinates $r, \theta, \phi$ as:
-$$r = e^X_1$$
+$$r = e^{X_1}$$
 $$\theta = G(X_2) + f e^{s(\min(X_1) - X_1)} (J(X_2) - G(X_2))$$
 $$\phi = X_3$$
 where here $f$ is either 0 or 1, depending on whether or not `derefine_poles` is enabled (it is 1 when enabled), $s$ is `mks_smooth` in the code, and 
