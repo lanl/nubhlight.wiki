@@ -131,3 +131,20 @@ ucov_cart
 bcon_cart
 bcov_cart
 ```
+
+# Coordinate system
+
+nubhlight uses a complex coordinate system, called harm coordinates in the code. These are $X_1$, $X_2$ and $X_3$. They are defined by the transformation to spherical coordinates $r, \theta, \phi$ as:
+$$r = e^X_1$$
+$$\theta = G(X_2) + f e^{s(\min(X_1) - X_1)} (J(X_2) - G(X_2))$$
+$$\phi = X_3$$
+where here $f$ is either 0 or 1, depending on whether or not `derefine_poles` is enabled (it is 1 when enabled), $s$ is `mks_smooth` in the code, and 
+$$G(X_2) = \pi X_2 + \frac{1-h}{2} \sin(2\pi X_2)$$
+$$J(X_2) = n \tilde{y} \frac{1 + (\tilde{y}/l)^\alpha}{\alpha + 1} + \frac{\pi}{2}$$
+for 
+$$\tilde{y} = 2 X_2 - 1$$
+and constants $l$ and $\alpha$ ($l$ is `poly_xt` in the code and $\alpha$ is `poly_alpha`) such that $X_2$ ranges from 0 to 1 with 0 corresponding to the north pole and 1 the south pole. This transformation produces a resolution enhancement around the equator and a de-enhancement around the poles.
+
+If you are converting from code coordinates to Cartesian, first convert to spherical via the above rules, then to Cartesian.
+
+If you are converting from Cartesian coordinates to code, go the the other way. But to compute $X_2$ from $\theta$ you may need to perform an algebraic root find via, e.g., Newton-Raphson solve.
