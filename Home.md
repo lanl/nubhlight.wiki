@@ -143,7 +143,7 @@ $$G(X_2) = \pi X_2 + \frac{1-h}{2} \sin(2\pi X_2)$$
 $$J(X_2) = n \tilde{y} \frac{1 + (\tilde{y}/l)^\alpha}{\alpha + 1} + \frac{\pi}{2}$$
 for 
 $$\tilde{y} = 2 X_2 - 1$$
-and constants $n$, $l$, and $\alpha$ ($n$ is `poly_xt`, $l$ is `poly_xt`, and $\alpha$ is `poly_alpha` in the code) such that $X_2$ ranges from 0 to 1 with 0 corresponding to the north pole and 1 the south pole. This transformation produces a resolution enhancement around the equator and a de-enhancement around the poles.
+and constants $n$, $l$, and $\alpha$ ($n$ is `poly_norm`, $l$ is `poly_xt`, and $\alpha$ is `poly_alpha` in the code) such that $X_2$ ranges from 0 to 1 with 0 corresponding to the north pole and 1 the south pole. This transformation produces a resolution enhancement around the equator and a de-enhancement around the poles.
 
 If you are converting from code coordinates to Cartesian, first convert to spherical via the above rules, then to Cartesian.
 
