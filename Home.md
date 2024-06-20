@@ -144,10 +144,10 @@ $$J(X_2) = n \tilde{y} \frac{1 + (\tilde{y}/l)^\alpha}{\alpha + 1} + \frac{\pi}{
 for 
 $$\tilde{y} = 2 X_2 - 1$$
 and constants $n$, $l$, and $\alpha$ ($n$ is `poly_norm`, $l$ is `poly_xt`, and $\alpha$ is `poly_alpha` in the code) such that $X_2$ ranges from 0 to 1 with 0 corresponding to the north pole and 1 the south pole. $n$ is defined as:
-$$n = 0.5 * \pi * \fraction{1}{1 + 1/[(\alpha + 1) l^\alpha}$$
+$$n = 0.5 * \pi * \frac{1}{1 + 1/[(\alpha + 1) l^\alpha}$$
 or expressed in code:
 ```
-double poly_xt = 1. / (1. + 1. / (poly_alpha + 1.) * 1. / pow(poly_xt, poly_alpha));
+double poly_norm = 1. / (1. + 1. / (poly_alpha + 1.) * 1. / pow(poly_xt, poly_alpha));
 ```
 
 This transformation produces a resolution enhancement around the equator and a de-enhancement around the poles.
