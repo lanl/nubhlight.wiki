@@ -136,16 +136,27 @@ bcov_cart
 
 nubhlight uses a complex coordinate system, called harm coordinates in the code. These are $X_1$, $X_2$ and $X_3$. They are defined by the transformation to spherical coordinates $r, \theta, \phi$ as:
 $$r = e^{X_1}$$
+
 $$\theta = G(X_2) + f e^{s(\min(X_1) - X_1)} (J(X_2) - G(X_2))$$
+
 $$\phi = X_3$$
+
 where here $f$ is either 0 or 1, depending on whether or not `derefine_poles` is enabled (it is 1 when enabled), $s$ is `mks_smooth` in the code, and 
+
 $$G(X_2) = \pi X_2 + \frac{1-h}{2} \sin(2\pi X_2)$$
+
 $$J(X_2) = n \tilde{y} \frac{1 + (\tilde{y}/l)^\alpha}{\alpha + 1} + \frac{\pi}{2}$$
+
 for 
+
 $$\tilde{y} = 2 X_2 - 1$$
+
 and constants $n$, $l$, and $\alpha$ ($n$ is `poly_norm`, $l$ is `poly_xt`, and $\alpha$ is `poly_alpha` in the code) such that $X_2$ ranges from 0 to 1 with 0 corresponding to the north pole and 1 the south pole. $n$ is defined as:
+
 $$n = 0.5 * \pi * \frac{1}{1 + 1/[(\alpha + 1) l^\alpha]}$$
+
 or expressed in code:
+
 ```
 double poly_norm = 1. / (1. + 1. / (poly_alpha + 1.) * 1. / pow(poly_xt, poly_alpha));
 ```
